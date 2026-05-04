@@ -17,6 +17,9 @@ def load_user(user_id):
 from auth import auth
 app.register_blueprint(auth)
 
+from admin import admin
+app.register_blueprint(admin)
+
 @app.route('/')
 def index():
     return render_template('index.html')

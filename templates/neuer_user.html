@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neuer Benutzer – Zeiterfassung</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <span>⏱ Zeiterfassung – Neuer Benutzer</span>
+        <div>
+            <a href="/admin">Zurück</a>
+            <a href="/logout">Abmelden</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card" style="max-width:400px;">
+            <h2>Neuen Benutzer anlegen</h2>
+            <form method="POST">
+                <input type="text" name="username" placeholder="Benutzername" required
+                       style="width:100%; padding:8px; margin:8px 0; box-sizing:border-box;">
+                <input type="password" name="password" placeholder="Passwort" required
+                       style="width:100%; padding:8px; margin:8px 0; box-sizing:border-box;">
+                <select name="rolle"
+                        style="width:100%; padding:8px; margin:8px 0; box-sizing:border-box;">
+                    <option value="mitarbeiter">Mitarbeiter</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit" class="btn btn-start" style="width:100%; margin-top:10px;">
+                    Speichern
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

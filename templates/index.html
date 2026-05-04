@@ -1,10 +1,35 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Zeiterfassung</title>
+    <title>Dashboard – Zeiterfassung</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Willkommen beim Timetracker!</h1>
-    <p>Das Projekt funktioniert.</p>
+
+    <div class="navbar">
+        <span>⏱ Zeiterfassung</span>
+        <div>
+            <span>Hallo, {{ current_user.username }}!</span>
+            {% if current_user.rolle == 'admin' %}
+                <a href="/admin">Admin-Bereich</a>
+            {% endif %}
+            <a href="/logout">Abmelden</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Meine Zeiterfassung</h2>
+            <p>Hier kannst du deine Arbeitszeit erfassen.</p>
+            <button class="btn btn-start">▶ Start</button>
+            <button class="btn btn-stop">■ Stop</button>
+        </div>
+
+        <div class="card">
+            <h2>Meine letzten Einträge</h2>
+            <p>Noch keine Einträge vorhanden.</p>
+        </div>
+    </div>
+
 </body>
 </html>
