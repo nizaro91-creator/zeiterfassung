@@ -18,17 +18,63 @@
     </div>
 
     <div class="container">
+
         <div class="card">
             <h2>Meine Zeiterfassung</h2>
-            <p>Hier kannst du deine Arbeitszeit erfassen.</p>
-            <button class="btn btn-start">▶ Start</button>
-            <button class="btn btn-stop">■ Stop</button>
+
+            {% if aktiver_eintrag %}
+                <p style="color:green;">⏱ Läuft seit: {{ aktiver_eintrag.start_zeit.strftime('%H:%M:%S') }} Uhr</p>
+                <form method="POST" action="/stop">
+                    <button type="submit" class="btn btn-stop">■ Stop</button>
+                </form>
+            {% else %}
+                <form method="POST" action="/start">
+                    <input type="text" name="taetigkeit" placeholder="Was machst du gerade?" 
+                           style="padding:8px; width:300px; margin-right:10px;">
+                    <button type="submit" class="btn btn-start">▶ Start</button>
+                </form>
+            {% endif %}
         </div>
 
         <div class="card">
             <h2>Meine letzten Einträge</h2>
-            <p>Noch keine Einträge vorhanden.</p>
+            {% if eintraege %}
+                <table style="width:100%; border-collapse:collapse;">
+                    <tr style="background-color:#1F4E79; color:white;">
+                        <th style="padding:10px; text-align:left;">Datum</th>
+                        <th style="padding:10px; text-align:left;">Start</th>
+                        <th style="padding:10px; text-align:left;">Ende</th>
+                        <th style="padding:10px; text-align:left;">Dauer</th>
+                        <th style="padding:10px; text-align:left;">Tätigkeit</th>
+                    </tr>
+                    {% for eintrag in eintraege %}
+                    <tr style="border-bottom:1px solid #ddd;">
+                        <td style="padding:10px;">{{ eintrag.start_zeit.strftime('%d.%m.%Y') }}</td>
+                        <td style="padding:10px;">{{ eintrag.start_zeit.strftime('%H:%M') }}</td>
+                        <td style="padding:10px;">
+                            {% if eintrag.end_zeit %}
+                                {{ eintrag.end_zeit.strftime('%H:%M') }}
+                            {% else %}
+                                <span style="color:green;">läuft...</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding:10px;">
+                            {% if eintrag.end_zeit %}
+                                {% set dauer = (eintrag.end_zeit - eintrag.start_zeit).total_seconds() %}
+                                {{ (dauer // 3600)|int }}h {{ ((dauer % 3600) // 60)|int }}m
+                            {% else %}
+                                –
+                            {% endif %}
+                        </td>
+                        <td style="padding:10px;">{{ eintrag.taetigkeit or '–' }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>Noch keine Einträge vorhanden.</p>
+            {% endif %}
         </div>
+
     </div>
 
 </body>
