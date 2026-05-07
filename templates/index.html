@@ -29,7 +29,7 @@
                 </form>
             {% else %}
                 <form method="POST" action="/start">
-                    <input type="text" name="taetigkeit" placeholder="Was machst du gerade?" 
+                    <input type="text" name="taetigkeit" placeholder="Was machst du gerade?"
                            style="padding:8px; width:300px; margin-right:10px;">
                     <button type="submit" class="btn btn-start">▶ Start</button>
                 </form>
@@ -46,6 +46,7 @@
                         <th style="padding:10px; text-align:left;">Ende</th>
                         <th style="padding:10px; text-align:left;">Dauer</th>
                         <th style="padding:10px; text-align:left;">Tätigkeit</th>
+                        <th style="padding:10px; text-align:left;">Aktionen</th>
                     </tr>
                     {% for eintrag in eintraege %}
                     <tr style="border-bottom:1px solid #ddd;">
@@ -67,6 +68,17 @@
                             {% endif %}
                         </td>
                         <td style="padding:10px;">{{ eintrag.taetigkeit or '–' }}</td>
+                        <td style="padding:10px;">
+                            {% if eintrag.end_zeit %}
+                                <a href="/bearbeiten/{{ eintrag.id }}"
+                                   style="color:#1F4E79; margin-right:10px;">✏ Bearbeiten</a>
+                                <a href="/loeschen/{{ eintrag.id }}"
+                                   style="color:red;"
+                                   onclick="return confirm('Wirklich löschen?')">🗑 Löschen</a>
+                            {% else %}
+                                <span style="color:gray;">–</span>
+                            {% endif %}
+                        </td>
                     </tr>
                     {% endfor %}
                 </table>

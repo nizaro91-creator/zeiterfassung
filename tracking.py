@@ -39,3 +39,32 @@ def stop():
         db.session.commit()
 
     return redirect(url_for('index'))
+
+@tracking.route('/bearbeiten/<int:eintrag_id>', methods=['GET', 'POST'])
+@login_required
+def bearbeiten(eintrag_id):
+    eintrag = Zeiteintrag.query.get(eintrag_id)
+
+    # Sicherheit: nur eigene Einträge bearbeiten
+    if not eintrag or eintrag.user_id != current_user.id:
+        return redirect(url_for('index'))
+
+    if request.method == 'POST':
+        eintrag.taetigkeit = request.form.get('taetigkeit')
+        db.session.commit()
+        return redirect(url_for('index'))
+
+    return render_template('bearbeiten.html', eintrag=eintrag)
+
+
+@tracking.route('/loeschen/<int:eintrag_id>')
+@login_required
+def loeschen(eintrag_id):
+    eintrag = Zeiteintrag.query.get(eintrag_id)
+
+    # Sicherheit: nur eigene Einträge löschen
+    if eintrag and eintrag.user_id == current_user.id:
+        db.session.delete(eintrag)
+        db.session.commit()
+
+    return redirect(url_for('index'))

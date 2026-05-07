@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eintrag bearbeiten</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <span>⏱ Zeiterfassung – Bearbeiten</span>
+        <div>
+            <a href="/">Zurück</a>
+            <a href="/logout">Abmelden</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card" style="max-width:400px;">
+            <h2>Eintrag bearbeiten</h2>
+            <p>
+                <strong>Datum:</strong> {{ eintrag.start_zeit.strftime('%d.%m.%Y') }}<br>
+                <strong>Start:</strong> {{ eintrag.start_zeit.strftime('%H:%M') }}<br>
+                <strong>Ende:</strong> {{ eintrag.end_zeit.strftime('%H:%M') if eintrag.end_zeit else '–' }}
+            </p>
+            <form method="POST">
+                <input type="text" name="taetigkeit"
+                       value="{{ eintrag.taetigkeit or '' }}"
+                       placeholder="Tätigkeit"
+                       style="width:100%; padding:8px; margin:8px 0; box-sizing:border-box;">
+                <button type="submit" class="btn btn-start" style="width:100%;">
+                    Speichern
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
