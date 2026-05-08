@@ -19,8 +19,9 @@ from auth import auth
 app.register_blueprint(auth)
 
 from admin import admin
-from tracking import tracking
 app.register_blueprint(admin)
+
+from tracking import tracking
 app.register_blueprint(tracking)
 
 @app.route('/')

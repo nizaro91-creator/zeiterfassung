@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chronik – Zeiterfassung</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <span>⏱ Zeiterfassung – Chronik</span>
+        <div>
+            <a href="/admin">Admin-Bereich</a>
+            <a href="/logout">Abmelden</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Chronik – Alle Mitarbeiter</h2>
+
+            <!-- Filter -->
+            <div style="margin-bottom:20px;">
+                <a href="/admin/chronik?filter=tag"
+                   class="btn btn-start"
+                   style="text-decoration:none; margin-right:5px;
+                          {% if filter_typ == 'tag' %}opacity:1;{% else %}opacity:0.5;{% endif %}">
+                   Tag
+                </a>
+                <a href="/admin/chronik?filter=woche"
+                   class="btn btn-start"
+                   style="text-decoration:none; margin-right:5px;
+                          {% if filter_typ == 'woche' %}opacity:1;{% else %}opacity:0.5;{% endif %}">
+                   Woche
+                </a>
+                <a href="/admin/chronik?filter=monat"
+                   class="btn btn-start"
+                   style="text-decoration:none; margin-right:5px;
+                          {% if filter_typ == 'monat' %}opacity:1;{% else %}opacity:0.5;{% endif %}">
+                   Monat
+                </a>
+                <a href="/admin/chronik?filter=jahr"
+                   class="btn btn-start"
+                   style="text-decoration:none;
+                          {% if filter_typ == 'jahr' %}opacity:1;{% else %}opacity:0.5;{% endif %}">
+                   Jahr
+                </a>
+                <span style="margin-left:20px; color:gray;">
+                    {{ von.strftime('%d.%m.%Y') }} – {{ bis.strftime('%d.%m.%Y') }}
+                </span>
+            </div>
+
+            <!-- Tabelle -->
+            {% if eintraege %}
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="background-color:#1F4E79; color:white;">
+                    <th style="padding:10px; text-align:left;">Mitarbeiter</th>
+                    <th style="padding:10px; text-align:left;">Datum</th>
+                    <th style="padding:10px; text-align:left;">Start</th>
+                    <th style="padding:10px; text-align:left;">Ende</th>
+                    <th style="padding:10px; text-align:left;">Dauer</th>
+                    <th style="padding:10px; text-align:left;">Tätigkeit</th>
+                </tr>
+                {% for eintrag in eintraege %}
+                <tr style="border-bottom:1px solid #ddd;">
+                    <td style="padding:10px;">
+                        {% for user in users %}
+                            {% if user.id == eintrag.user_id %}
+                                {{ user.username }}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+                    <td style="padding:10px;">{{ eintrag.start_zeit.strftime('%d.%m.%Y') }}</td>
+                    <td style="padding:10px;">{{ eintrag.start_zeit.strftime('%H:%M') }}</td>
+                    <td style="padding:10px;">
+                        {% if eintrag.end_zeit %}
+                            {{ eintrag.end_zeit.strftime('%H:%M') }}
+                        {% else %}
+                            <span style="color:green;">läuft...</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding:10px;">
+                        {% if eintrag.end_zeit %}
+                            {% set dauer = (eintrag.end_zeit - eintrag.start_zeit).total_seconds() %}
+                            {{ (dauer // 3600)|int }}h {{ ((dauer % 3600) // 60)|int }}m
+                        {% else %}
+                            –
+                        {% endif %}
+                    </td>
+                    <td style="padding:10px;">{{ eintrag.taetigkeit or '–' }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <p>Keine Einträge für diesen Zeitraum.</p>
+            {% endif %}
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
